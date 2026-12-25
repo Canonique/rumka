@@ -135,6 +135,53 @@ fn scalars() {
     it.call::<()>("nothing", ()).unwrap();
 }
 
+/// Found by the fuzz target `values`: Umka checks a real when it is stored, and
+/// an infinity is out of range for it.
+#[test]
+fn an_infinity_passes_through_but_cannot_be_stored() {
+    let source = "fn h(x: real): real\n\
+                  fn h32(x: real32): real32\n\
+                  fn same*(x: real): real { return x }\n\
+                  fn same32*(x: real32): real32 { return x }\n\
+                  fn stored*(x: real): real { y := x; return y }\n\
+                  fn stored32*(x: real32): real32 { y := x; return y }\n\
+                  fn host*(x: real): real { return h(x) }\n\
+                  fn host32*(x: real32): real32 { return h32(x) }\n";
+    let compile = || {
+        Interpreter::builder()
+            .register("h", |x: f64| x)
+            .register("h32", |x: f32| x)
+            .compile("main.um", source)
+            .unwrap()
+    };
+    for x in [f64::INFINITY, f64::NEG_INFINITY] {
+        let interpreter = compile();
+        assert_eq!(interpreter.call::<f64>("same", (x,)).unwrap(), x);
+        assert_eq!(interpreter.call::<f64>("same32", (x,)).unwrap(), x);
+        assert_eq!(interpreter.call::<f64>("host", (x,)).unwrap(), x);
+        for (function, message) in [
+            ("stored", "Overflow of real"),
+            ("stored32", "Overflow of real32"),
+            ("host32", "Overflow of real32"),
+        ] {
+            let interpreter = compile();
+            let error = interpreter.call::<f64>(function, (x,)).unwrap_err();
+            assert_eq!(error.kind(), ErrorKind::Runtime);
+            assert_eq!(error.message(), message);
+            assert!(interpreter.is_terminated());
+        }
+    }
+    let interpreter = compile();
+    for function in ["same", "same32", "stored", "stored32", "host", "host32"] {
+        assert!(
+            interpreter
+                .call::<f64>(function, (f64::NAN,))
+                .unwrap()
+                .is_nan()
+        );
+    }
+}
+
 #[test]
 fn strings() {
     let it = echo();

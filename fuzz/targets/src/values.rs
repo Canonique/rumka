@@ -219,6 +219,14 @@ pub fn values(data: &[u8]) {
             let index = usize::from(choice / 2) % TYPES.len();
             let way = if choice & 1 == 0 { "direct" } else { "host" };
             let value = input.value(TYPES[index].0);
+            // Umka takes an infinity for an overflow when a program stores it, as
+            // the `host` functions do, and that ends the program.
+            if way == "host"
+                && matches!(TYPES[index].0, Type::Real | Type::Real32)
+                && matches!(value, Value::Real(real) if real.is_infinite())
+            {
+                continue;
+            }
             let result = interpreter.call::<Value>(&format!("{way}{index}"), vec![value.clone()]);
             match result {
                 // A pointer and an any read back as what they hold.
