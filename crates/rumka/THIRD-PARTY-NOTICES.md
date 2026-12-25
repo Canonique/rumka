@@ -6,7 +6,8 @@
 ## Umka
 
 The crate `rumka-sys` carries the source of [Umka](https://github.com/vtereshkov/umka-lang) 2.0, by Vasiliy
-Tereshkov, unmodified, in `umka/`, and links it into what is built with it. Umka is under the BSD 2-Clause license;
+Tereshkov, as released, in `umka/`, and links it into what is built with it. The build adds one bounds check to a copy
+of `umka_gen.c`. Umka is under the BSD 2-Clause license;
 the text below is its `umka/LICENSE`. A binary that contains rUmka contains Umka, so its distribution has to
 reproduce this notice.
 
