@@ -1,0 +1,18 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: "interpreter.call::<Vec<String>>(\"show\", ()).unwrap().join(\"\\n\")"
+---
+Int(1)
+Str("s")
+Real(2.5)
+Bool(true)
+Char(99)
+UInt(3)
+Null
+Int(5)
+Struct([("a", Int(1)), ("b", Array([Str("x")])), ("p", Int(5)), ("q", Null)])
+Map([(Str("k"), Int(1))])
+Array([Int(1), Int(2)])
+Int(1)
+Some(5)
+None

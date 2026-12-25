@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# Canonique's Cargo registry, which rumka-sys and rumka are published to. Builds
+# from this repository use the path dependencies and do not reach it.
+[registries.canonique]
+index = "sparse+https://rustregistry.canonique.co/index/"

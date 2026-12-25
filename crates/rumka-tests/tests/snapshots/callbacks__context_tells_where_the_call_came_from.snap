@@ -1,0 +1,6 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: "seen.borrow().join(\"\\n\")"
+---
+main.um:3 [main.um:3: in inner, main.um:6: in main]
+main.um:7 [main.um:7: in main]

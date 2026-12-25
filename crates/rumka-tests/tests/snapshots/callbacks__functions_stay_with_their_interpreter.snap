@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: error.to_string()
+---
+argument 1 of run: a function cannot move to another interpreter

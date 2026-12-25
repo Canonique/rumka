@@ -1,0 +1,9 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "run_error(\"fn main() {\\n    var p: ^int\\n    p^ = 1\\n}\")"
+---
+Runtime
+main.um:3: Pointer is null
+function: Some("main")
+line 3 column None
+  main.um:3: in main

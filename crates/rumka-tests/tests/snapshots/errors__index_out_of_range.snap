@@ -1,0 +1,10 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "run_error(\"fn get(a: []int, i: int): int {\\n    return a[i]\\n}\\nfn main() {\\n    get([]int{1, 2}, 2)\\n}\")"
+---
+Runtime
+main.um:2: Index 2 is out of range 0...1
+function: Some("get")
+line 2 column None
+  main.um:2: in get
+  main.um:5: in main

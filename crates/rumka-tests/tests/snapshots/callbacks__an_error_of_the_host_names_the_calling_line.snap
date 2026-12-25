@@ -1,0 +1,10 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: report(&error)
+---
+Host
+main.um:4: not ok
+function: Some("f")
+line 4 column None
+  main.um:4: in f
+  main.um:7: in main

@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+* text=auto eol=lf
+# Copied byte for byte from the release; see crates/rumka-sys/vendor.txt.
+crates/rumka-sys/umka/** -text
+# Fuzzing inputs are bytes, not text.
+fuzz/seeds/** -text

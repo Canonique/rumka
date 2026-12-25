@@ -1,0 +1,8 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "run_error(\"fn f(n: int): int {\\n    return f(n + 1)\\n}\\nfn main() {\\n    f(0)\\n}\").lines().take(4).collect::<Vec<_>>().join(\"\\n\")"
+---
+Runtime
+main.um:2: Stack overflow
+function: Some("f")
+line 2 column None

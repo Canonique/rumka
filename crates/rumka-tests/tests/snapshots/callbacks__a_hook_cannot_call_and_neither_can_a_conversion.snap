@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: refused.borrow().as_deref().unwrap()
+---
+cannot call into the interpreter from a hook or while a value is converted

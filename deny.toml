@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# cargo-deny: what the dependencies may be.
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+# The development dependencies too.
+include-dev = true
+# The permissive licenses of the dependencies, and the project's own.
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause", # Umka, in rumka-sys
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "MIT",
+    "Unicode-3.0",
+]
+
+[bans]
+multiple-versions = "deny"
+multiple-versions-include-dev = true
+# Two versions that different development dependencies ask for.
+skip = [
+    { crate = "getrandom@0.3", reason = "proptest" },
+    { crate = "r-efi@5", reason = "getrandom 0.3" },
+    { crate = "syn@2", reason = "zerocopy and others, while proptest moves to syn 3" },
+    { crate = "windows-link@0.101", reason = "windows-sys 0.101" },
+    { crate = "windows-sys@0.101", reason = "tempfile and criterion" },
+]
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = [
+    "https://github.com/rust-lang/crates.io-index",
+    "sparse+https://rustregistry.canonique.co/index/",
+]

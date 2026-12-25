@@ -1,0 +1,8 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: report(&error)
+---
+Compile
+lib.um:2:17: Incompatible types int and str
+function: Some("f")
+line 2 column Some(17)

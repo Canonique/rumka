@@ -1,0 +1,6 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: report(&error)
+---
+Terminated
+the interpreter has terminated after: main.um:1: exit(2): x

@@ -1,0 +1,9 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: report(&interpreter.run().unwrap_err())
+---
+Conversion
+main.um:3: argument 1 of small: 300 is out of range for u8
+function: Some("main")
+line 3 column None
+  main.um:3: in main

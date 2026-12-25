@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# The libFuzzer targets, laid out as cargo-fuzz wants them.
+[package]
+name = "rumka-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "BSD-3-Clause OR CC0-1.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+rumka-fuzz-targets = { path = "targets" }
+
+[workspace]
+
+[[bin]]
+name = "compile"
+path = "fuzz_targets/compile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "values"
+path = "fuzz_targets/values.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# The AFL++ mains of the targets.
+[package]
+name = "rumka-fuzz-afl"
+version = "0.0.0"
+edition = "2024"
+license = "BSD-3-Clause OR CC0-1.0"
+publish = false
+
+[dependencies]
+afl = "0.19"
+rumka-fuzz-targets = { path = "../targets" }
+
+[workspace]

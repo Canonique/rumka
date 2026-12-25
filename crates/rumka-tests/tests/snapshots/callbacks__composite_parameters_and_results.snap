@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: "interpreter.call::<String>(\"all\", ()).unwrap()"
+---
+6 "l+r" ["a" "b" "c"] 7 "<7>" {"a": 0 "b": 1 "c": 2} ["y" "z"] [[1 2] [3 4]]

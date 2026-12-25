@@ -1,0 +1,19 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "text.join(\"\\n\")"
+---
+argument 1 of eint: int cannot be null
+argument 1 of eint: cannot write a str as int
+argument 1 of estr: cannot write an integer as str
+argument 1 of eint: cannot write a bool as int
+argument 1 of eint: cannot write a char as int
+argument 1 of eint: cannot write a real as int
+argument 1 of eint: cannot write a map as int
+argument 1 of eint: a struct of 0 fields cannot be written as int
+argument 1 of eint: a struct of 2 fields cannot be written as int
+argument 1 of eints: cannot write a str as int
+argument 1 of eany: only a bool, a char, a number or a str can be written into an any
+argument 1 of eshape: a struct of 2 fields cannot be written as Shape
+argument 1 of eempty: a struct of 2 fields cannot be written as Empty
+argument 1 of eint: cannot write a function as int
+argument 1 of eints: cannot write an integer as []int

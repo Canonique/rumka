@@ -1,0 +1,7 @@
+error: lifetime may not live long enough
+  --> tests/ui/value_outlives_the_interpreter.rs:13:17
+   |
+12 |     fn from_umka(value: ValueRef<'_>) -> rumka::Result<Self> {
+   |                  ----- has type `ValueRef<'1>`
+13 |         Ok(Kept(value))
+   |                 ^^^^^ this usage requires that `'1` must outlive `'static`

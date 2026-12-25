@@ -1,0 +1,11 @@
+import (
+    "path with spaces/a.um"
+)
+
+fn test*() {
+   printf("A name: %s\n", a::Name) 
+}
+
+fn main() {
+    test()
+}

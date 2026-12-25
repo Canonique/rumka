@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "kinds.join(\" \")"
+---
+int8 int16 int32 int int uint8 uint16 uint32 uint uint bool char real32 real str str int uint bool char real str

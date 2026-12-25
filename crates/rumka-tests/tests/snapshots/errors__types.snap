@@ -1,0 +1,8 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "compile_error(\"fn main() {\\n    x := 1 + \\\"a\\\"\\n}\")"
+---
+Compile
+main.um:2:17: Incompatible types int and str
+function: Some("main")
+line 2 column Some(17)

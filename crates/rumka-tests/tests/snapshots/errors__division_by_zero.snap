@@ -1,0 +1,9 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "run_error(\"fn main() {\\n    z := 0\\n    printf(\\\"%d\\\", 1 / z)\\n}\")"
+---
+Runtime
+main.um:3: Division by zero
+function: Some("main")
+line 3 column None
+  main.um:3: in main

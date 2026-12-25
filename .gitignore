@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+/target/
+/fuzz/target/
+/fuzz/afl/target/
+/fuzz/honggfuzz/target/
+/fuzz/honggfuzz/hfuzz_target/
+/fuzz/honggfuzz/hfuzz_workspace/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/
+/mutants.out*/
+*.profraw
+lcov.info
+# Snapshots that were not reviewed yet.
+*.snap.new
+*.pending-snap

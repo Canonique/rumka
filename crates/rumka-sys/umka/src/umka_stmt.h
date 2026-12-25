@@ -1,0 +1,16 @@
+#ifndef UMKA_STMT_H_INCLUDED
+#define UMKA_STMT_H_INCLUDED
+
+#include "umka_compiler.h"
+
+
+void doZeroVar(Umka *umka, const Ident *ident);
+void doResolveExtern(Umka *umka);
+
+void parseAssignmentStmt(Umka *umka, const Type *type, Const *varPtrConstList);
+void parseDeclAssignmentStmt(Umka *umka, IdentName *names, const bool *exported, int num, bool constExpr);
+
+void parseFnBlock(Umka *umka, Ident *fn, const Type *upvaluesStructType);
+
+
+#endif // UMKA_STMT_H_INCLUDED

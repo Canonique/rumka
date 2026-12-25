@@ -1,0 +1,410 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  INSTA_UPDATE: "no"
+
+jobs:
+  lint:
+    name: Format, lint and policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable && rustup component add clippy rustfmt
+
+      - name: Format
+        run: |
+          cargo fmt --all --check
+          for manifest in fuzz fuzz/afl fuzz/honggfuzz; do
+            cargo fmt --manifest-path "$manifest/Cargo.toml" --all --check
+          done
+
+      - name: Clippy
+        run: |
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Documentation
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --locked --no-deps -p rumka -p rumka-sys
+
+      - name: Scripts
+        run: shellcheck tools/fuzz tools/vendor-umka.sh tools/bindings.sh
+
+      # Each published package carries the license files that are its own.
+      - name: License copies
+        run: |
+          for file in crates/rumka/LICENSES/* crates/rumka-sys/LICENSES/*; do
+            cmp "LICENSES/${file##*/}" "$file"
+          done
+          cmp LICENSES/BSD-3-Clause.txt crates/rumka/LICENSE.txt
+          cmp LICENSES/BSD-2-Clause.txt crates/rumka-sys/LICENSE
+          cmp CHANGELOG.md crates/rumka/CHANGELOG.md
+          cmp THIRD-PARTY-NOTICES.md crates/rumka/THIRD-PARTY-NOTICES.md
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x64
+            runner: ubuntu-latest
+          - name: Linux arm64
+            runner: ubuntu-24.04-arm
+          - name: Windows x64
+            runner: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-nextest*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-nextest-0.9.154
+
+      - name: Tools
+        run: cargo install --locked cargo-nextest@0.9.154
+
+      - name: Test
+        run: cargo nextest run --locked --profile ci --workspace
+
+      - name: Documentation tests
+        run: cargo test --locked --workspace --doc
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: junit-${{ matrix.runner }}
+          path: target/nextest/ci/junit.xml
+
+  msrv:
+    name: Minimum Rust version
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup toolchain install 1.85 --profile minimal
+
+      # The library alone: development tools may need a newer Rust.
+      - name: Build
+        run: cargo +1.85 build --locked -p rumka-sys -p rumka
+
+  compile-errors:
+    name: Compile errors
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The expected messages are those of this compiler.
+      - name: Toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal
+
+      - name: Test
+        run: cargo +1.100.1 test --locked -p rumka-tests --test ui -- --ignored
+
+  sanitizer:
+    name: AddressSanitizer
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup toolchain install nightly-2026-11-30 --profile minimal
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-nextest*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-nextest-0.9.154
+
+      - name: Tools
+        run: rustup default stable && cargo install --locked cargo-nextest@0.9.154
+
+      # Umka and the shim are instrumented too, and their leaks are reported.
+      - name: Test
+        env:
+          CC: clang
+          CFLAGS_x86_64_unknown_linux_gnu: -fsanitize=address -fno-omit-frame-pointer -g
+          RUSTFLAGS: -Zsanitizer=address
+          ASAN_OPTIONS: detect_leaks=1:detect_stack_use_after_return=1:strict_string_checks=1
+          PROPTEST_CASES: "300"
+        run: >
+          cargo +nightly-2026-11-30 nextest run --locked --profile ci --workspace
+          --target x86_64-unknown-linux-gnu
+
+  valgrind:
+    name: Valgrind
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-nextest*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-nextest-0.9.154
+
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes valgrind
+          cargo install --locked cargo-nextest@0.9.154
+
+      - name: Test
+        env:
+          CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER: >-
+            valgrind --quiet --error-exitcode=99 --leak-check=full --errors-for-leak-kinds=definite,indirect
+            --show-leak-kinds=definite,indirect --track-origins=yes
+          PROPTEST_CASES: "30"
+          RUMKA_SLOW_TESTS: "1"
+        run: cargo nextest run --locked --profile valgrind --workspace
+
+  miri:
+    name: Miri
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup toolchain install nightly-2026-11-30 --profile minimal --component miri,rust-src
+
+      # Miri cannot run Umka: the unit tests call none of it.
+      - name: Test
+        env:
+          MIRIFLAGS: -Zmiri-strict-provenance
+        run: cargo +nightly-2026-11-30 miri test --locked -p rumka --lib
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write # Codecov takes the run's identity instead of a token
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable && rustup component add llvm-tools-preview
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-llvm-cov*
+            ~/.cargo/bin/cargo-nextest*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-nextest-0.9.154-llvm-cov-0.9.1
+
+      - name: Tools
+        run: |
+          cargo install --locked cargo-nextest@0.9.154
+          cargo install --locked cargo-llvm-cov@0.9.1
+
+      - name: Measure
+        run: >
+          cargo llvm-cov nextest --locked -p rumka -p rumka-tests --fail-under-lines 95
+          --ignore-filename-regex 'rumka-(sys|tests)' --lcov --output-path lcov.info
+
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          use_oidc: true
+          files: lcov.info
+          fail_ci_if_error: false
+
+  bindings:
+    name: Bindings and vendored source
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/bindgen
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-bindgen-0.72.1
+
+      - name: Tools
+        run: |
+          rustup default stable
+          sudo apt-get update
+          sudo apt-get install --yes libclang-dev
+          cargo install --locked bindgen-cli@0.72.1
+
+      - name: The vendored Umka is the release
+        run: tools/vendor-umka.sh check
+
+      - name: The committed bindings are current
+        run: tools/bindings.sh --check
+
+      # rumka-sys builds from its unpacked package alone.
+      - name: Packages
+        run: |
+          cargo package --locked -p rumka-sys
+          cargo package --locked -p rumka --list
+
+  fuzz:
+    name: Fuzz (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [compile, values]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable && rustup toolchain install nightly-2026-11-30 --profile minimal
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-fuzz*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-fuzz-0.13.2
+
+      - name: Tools
+        run: cargo install --locked cargo-fuzz@0.13.2
+
+      - name: Fuzz for a minute
+        env:
+          TARGET: ${{ matrix.target }}
+          CARGO_BUILD_JOBS: "4"
+        run: tools/fuzz run libfuzzer "$TARGET" 60 "target/state/$TARGET"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: findings-${{ matrix.target }}
+          path: target/state/${{ matrix.target }}/artifacts
+
+  mutants:
+    name: Mutants of the change
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2 # the merge commit and the branch it goes into
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-mutants*
+            ~/.cargo/bin/cargo-nextest*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-nextest-0.9.154-mutants-27.1.0
+
+      - name: Tools
+        run: |
+          cargo install --locked cargo-nextest@0.9.154
+          cargo install --locked cargo-mutants@27.1.0
+
+      - name: Mutate the changed lines
+        env:
+          PROPTEST_CASES: "64"
+        run: |
+          git diff HEAD^1 HEAD > change.diff
+          cargo mutants --package rumka --test-package rumka,rumka-tests --test-tool nextest --timeout 300 \
+            --in-diff change.diff
+
+  deny:
+    name: Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-deny*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-deny-0.22.3
+
+      - name: Tools
+        run: cargo install --locked cargo-deny@0.22.3
+
+      - name: Check
+        run: cargo deny --all-features check
+
+      - name: Review the changes of dependencies
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1

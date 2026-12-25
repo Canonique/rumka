@@ -1,0 +1,10 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "text.join(\"\\n\")"
+---
+there is no function `f`
+there is no function `a\0`
+there is no function `g` in lib.um
+there is no function `f` in other.um
+there is no function `f` in ..
+there is no function `f` in a\0

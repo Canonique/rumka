@@ -1,0 +1,35 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "text.join(\"\\n\")"
+---
+eint takes 1 argument, not 0
+eint takes 1 argument, not 2
+argument 1 of eint: cannot write &str as int
+eint returns int, which cannot be read as alloc::string::String
+eint returns int, which cannot be read as ()
+nothing returns void, which cannot be read as i64
+eint returns int, which cannot be read as bool
+eint returns int, which cannot be read as rumka::convert::Char
+ereal returns real, which cannot be read as f32
+eint returns int, which cannot be read as alloc::ffi::c_str::CString
+eint returns int, which cannot be read as alloc::vec::Vec<i64>
+eint returns int, which cannot be read as [i64; 1]
+eint returns int, which cannot be read as std::collections::hash::map::HashMap<i64, i64>
+eint returns int, which cannot be read as alloc::collections::btree::map::BTreeMap<i64, i64>
+eint returns int, which cannot be read as core::option::Option<i64>
+eint returns int, which cannot be read as rumka::function::Function
+eint returns int, which cannot be read as (i64,)
+argument 1 of eint: cannot write alloc::vec::Vec<rumka::value::Value> as int
+argument 1 of eint: cannot write bool as int
+argument 1 of eint: cannot write rumka::convert::Char as int
+argument 1 of eint: cannot write f64 as int
+argument 1 of eint: cannot write f32 as int
+argument 1 of eint: cannot write alloc::vec::Vec<i32> as int
+argument 1 of eint: cannot write [i32; 1] as int
+argument 1 of eint: cannot write std::collections::hash::map::HashMap<i64, i64> as int
+argument 1 of eint: cannot write alloc::collections::btree::map::BTreeMap<i64, i64> as int
+argument 1 of eint: cannot write core::option::Option<i32> as int
+argument 1 of eint: cannot write (i32,) as int
+argument 1 of eint: cannot write () as int
+argument 1 of eint: cannot write rumka::function::Function as int
+argument 1 of epair: cannot write (i32,) as int

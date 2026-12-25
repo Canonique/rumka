@@ -1,0 +1,39 @@
+error[E0525]: expected a closure that implements the `Fn` trait, but this closure only implements `FnMut`
+ --> tests/ui/closure_borrows_a_local.rs:6:52
+  |
+6 |     rumka::Interpreter::builder().register("tick", move || calls += 1).register("tock", || calls)
+  |                                   --------         ^^^^^^^-----------
+  |                                   |                |       |
+  |                                   |                |       closure is `FnMut` because it mutates the variable `calls` here
+  |                                   |                this closure implements `FnMut`, not `Fn`
+  |                                   |                the requirement to implement `Fn` derives from here
+  |                                   required by a bound introduced by this call
+  |
+  = note: required for `{closure@$DIR/tests/ui/closure_borrows_a_local.rs:6:52: 6:59}` to implement `IntoHostFunction<()>`
+note: required by a bound in `rumka::Builder::register`
+ --> $WORKSPACE/crates/rumka/src/interp.rs
+  |
+  | impl Builder {
+...
+  |     pub fn register<Args>(
+...
+  |         function: impl IntoHostFunction<Args>,
+  |                        ^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Builder::register`
+
+error[E0597]: `name` does not live long enough
+  --> tests/ui/closure_borrows_a_local.rs:11:16
+   |
+10 |     let name = String::from("x");
+   |         ---- binding `name` declared here
+11 |     let name = &name;
+   |                ^^^^^ borrowed value does not live long enough
+12 |     rumka::Interpreter::builder().register("name", move || name.clone())
+   |     -------------------------------------------------------------------- argument requires that `name` is borrowed for `'static`
+13 | }
+   | - `name` dropped here while still borrowed
+   |
+note: requirement that the value outlives `'static` introduced here
+  --> $WORKSPACE/crates/rumka/src/interp.rs
+   |
+   |         function: impl IntoHostFunction<Args>,
+   |                        ^^^^^^^^^^^^^^^^^^^^^^

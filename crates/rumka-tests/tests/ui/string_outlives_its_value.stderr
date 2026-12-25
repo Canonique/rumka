@@ -1,0 +1,13 @@
+error[E0521]: borrowed data escapes outside of associated function
+  --> tests/ui/string_outlives_its_value.rs:13:9
+   |
+12 |     fn from_umka(value: ValueRef<'_>) -> rumka::Result<Self> {
+   |                  -----
+   |                  |
+   |                  `value` is only valid in the associated function body
+   |                  has type `ValueRef<'1>`
+13 |         value.bytes().map(Kept)
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+   |         |
+   |         `value` escapes the associated function body here
+   |         argument requires that `'1` must outlive `'static`

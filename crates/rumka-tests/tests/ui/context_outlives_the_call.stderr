@@ -1,0 +1,13 @@
+error[E0521]: borrowed data escapes outside of closure
+  --> tests/ui/context_outlives_the_call.rs:13:10
+   |
+11 |     let slot = Rc::clone(&kept);
+   |         ---- `slot` declared here, outside of the closure body
+12 |     rumka::Interpreter::builder().register_with_context("keep", move |context: &Context<'_>| {
+   |                                                                       ------- `context` is only valid in the closure body
+13 |         *slot.borrow_mut() = Some(context);
+   |          ^^^^^^^^^^^^^^^^^ `context` escapes the closure body here
+   |
+   = note: requirement occurs because of the type `RefCell<Option<&rumka::Context<'_>>>`, which makes the generic argument `Option<&rumka::Context<'_>>` invariant
+   = note: the struct `RefCell<T>` is invariant over the parameter `T`
+   = help: see <https://doc.rust-lang.org/nomicon/subtyping.html> for more information about variance

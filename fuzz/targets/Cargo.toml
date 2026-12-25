@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# The bodies of the fuzz targets, shared by the three engines.
+[package]
+name = "rumka-fuzz-targets"
+version = "0.0.0"
+edition = "2024"
+license = "BSD-3-Clause OR CC0-1.0"
+publish = false
+
+[dependencies]
+rumka = { path = "../../crates/rumka" }

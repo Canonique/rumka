@@ -1,0 +1,97 @@
+error[E0277]: `std::rc::Weak<rumka::interp::Inner>` cannot be sent between threads safely
+ --> tests/ui/function_to_a_thread.rs:7:24
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |     ------------------ -------^^^^^^^^^^^^^^^^^^^^^^^^
+  |     |                  |
+  |     |                  `std::rc::Weak<rumka::interp::Inner>` cannot be sent between threads safely
+  |     |                  within this `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`
+  |     required by a bound introduced by this call
+  |
+  = help: within `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`, the trait `Send` is not implemented for `std::rc::Weak<rumka::interp::Inner>`
+note: required because it appears within the type `rumka::Function`
+ --> $WORKSPACE/crates/rumka/src/function.rs
+  |
+  | pub struct Function {
+  |            ^^^^^^^^
+note: required because `function` is used within this closure
+ --> tests/ui/function_to_a_thread.rs:7:32
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |                                ^^^^^^^^
+note: required by a bound in `spawn`
+ --> $RUST/std/src/thread/functions.rs
+
+error[E0277]: `*mut c_void` cannot be sent between threads safely
+ --> tests/ui/function_to_a_thread.rs:7:24
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |     ------------------ -------^^^^^^^^^^^^^^^^^^^^^^^^
+  |     |                  |
+  |     |                  `*mut c_void` cannot be sent between threads safely
+  |     |                  within this `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`
+  |     required by a bound introduced by this call
+  |
+  = help: within `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`, the trait `Send` is not implemented for `*mut c_void`
+note: required because it appears within the type `rumka::Function`
+ --> $WORKSPACE/crates/rumka/src/function.rs
+  |
+  | pub struct Function {
+  |            ^^^^^^^^
+note: required because `function` is used within this closure
+ --> tests/ui/function_to_a_thread.rs:7:32
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |                                ^^^^^^^^
+note: required by a bound in `spawn`
+ --> $RUST/std/src/thread/functions.rs
+
+error[E0277]: `*const rumka_sys::bindings::tagType` cannot be sent between threads safely
+ --> tests/ui/function_to_a_thread.rs:7:24
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |     ------------------ -------^^^^^^^^^^^^^^^^^^^^^^^^
+  |     |                  |
+  |     |                  `*const rumka_sys::bindings::tagType` cannot be sent between threads safely
+  |     |                  within this `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`
+  |     required by a bound introduced by this call
+  |
+  = help: within `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`, the trait `Send` is not implemented for `*const rumka_sys::bindings::tagType`
+note: required because it appears within the type `rumka::Function`
+ --> $WORKSPACE/crates/rumka/src/function.rs
+  |
+  | pub struct Function {
+  |            ^^^^^^^^
+note: required because `function` is used within this closure
+ --> tests/ui/function_to_a_thread.rs:7:32
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |                                ^^^^^^^^
+note: required by a bound in `spawn`
+ --> $RUST/std/src/thread/functions.rs
+
+error[E0277]: `Rc<str>` cannot be sent between threads safely
+ --> tests/ui/function_to_a_thread.rs:7:24
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |     ------------------ -------^^^^^^^^^^^^^^^^^^^^^^^^
+  |     |                  |
+  |     |                  `Rc<str>` cannot be sent between threads safely
+  |     |                  within this `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`
+  |     required by a bound introduced by this call
+  |
+  = help: within `{closure@$DIR/tests/ui/function_to_a_thread.rs:7:24: 7:31}`, the trait `Send` is not implemented for `Rc<str>`
+note: required because it appears within the type `Option<Rc<str>>`
+ --> $RUST/core/src/option.rs
+note: required because it appears within the type `rumka::Function`
+ --> $WORKSPACE/crates/rumka/src/function.rs
+  |
+  | pub struct Function {
+  |            ^^^^^^^^
+note: required because `function` is used within this closure
+ --> tests/ui/function_to_a_thread.rs:7:32
+  |
+7 |     std::thread::spawn(move || function.call::<()>(()));
+  |                                ^^^^^^^^
+note: required by a bound in `spawn`
+ --> $RUST/std/src/thread/functions.rs

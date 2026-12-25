@@ -1,0 +1,293 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+#
+# Fuzzing and mutation testing for a server that need not know the engines.
+#
+#   tools/fuzz list
+#   tools/fuzz build <engine> [<target>]
+#   tools/fuzz run <engine> <target> <seconds> <state-directory>
+#   tools/fuzz mutants <state-directory>
+#
+# `run` keeps the corpus, the findings and the state of the engine below the
+# state directory and goes on with what is there. It exits with 0 when the time
+# is over, with 1 when this run found something new, and with another code when
+# it could not fuzz. `mutants` exits with 0 when every mutant is caught, with 1
+# when one is not.
+#
+# Builds go below `target/` of the source; nothing else of the source changes.
+# No root, no kernel setting. Tools come from PATH:
+#   libfuzzer  cargo-fuzz, the nightly toolchain, clang
+#   afl        cargo-afl with its AFL++ built (`cargo afl config --build`), clang
+#   honggfuzz  cargo-hfuzz, clang, gcc, and the libraries honggfuzz builds with
+#              (binutils-devel, libunwind-devel, xz-devel)
+#   mutants    cargo-mutants, cargo-nextest, a C compiler
+#
+# Environment:
+#   FUZZ_TOOLCHAIN    the nightly toolchain of libFuzzer (nightly-2026-11-30)
+#   FUZZ_MEMORY_MB    the memory limit of one run (1024)
+#   CARGO_BUILD_JOBS  the parallel jobs of a build (1)
+#   FUZZ_CC           the C compiler that instruments Umka (clang)
+#   FUZZ_MUTANTS_ARGS more arguments of cargo-mutants, such as --file <path>
+
+set -euo pipefail
+
+readonly ENGINES=(libfuzzer afl honggfuzz)
+readonly TARGETS=(compile values)
+# The longest input: the compile target reads no more.
+readonly MAX_LENGTH=16384
+
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+readonly root
+readonly build=$root/target/fuzz
+toolchain=${FUZZ_TOOLCHAIN:-nightly-2026-11-30}
+memory_mb=${FUZZ_MEMORY_MB:-1024}
+compiler=${FUZZ_CC:-clang}
+export CARGO_BUILD_JOBS=${CARGO_BUILD_JOBS:-1}
+
+usage() {
+    sed -n '/^#   tools\/fuzz/s/^# \{0,1\}//p' "${BASH_SOURCE[0]}" >&2
+    exit 2
+}
+
+fail() {
+    printf 'tools/fuzz: %s\n' "$*" >&2
+    exit 3
+}
+
+is_one_of() {
+    local wanted=$1 item
+    shift
+    for item in "$@"; do
+        [[ $item == "$wanted" ]] && return 0
+    done
+    return 1
+}
+
+host_triple() {
+    rustc -vV | sed -n 's/^host: //p'
+}
+
+# The C compiler and its flags for the target only, so that build scripts and
+# the engines' own C code are built as usual.
+c_flags() {
+    local name
+    name=$(host_triple)
+    name=${name//-/_}
+    export "CC_$name=$compiler"
+    export "CFLAGS_$name=$1"
+}
+
+build_target() {
+    local engine=$1 target=$2
+    case $engine in
+    libfuzzer)
+        (
+            # cargo-fuzz instruments the Rust code and links the ASan runtime;
+            # these flags give Umka and the shim the same coverage and checks.
+            c_flags '-fsanitize=fuzzer-no-link,address -fno-omit-frame-pointer -g'
+            cd "$root"
+            cargo "+$toolchain" fuzz build --fuzz-dir fuzz \
+                --target-dir "$build/libfuzzer" "$target"
+        )
+        ;;
+    afl)
+        (
+            # AFL++'s runtime, which cargo-afl links, takes the guards of
+            # clang's SanitizerCoverage, the same that rustc emits.
+            c_flags '-fsanitize-coverage=trace-pc-guard,trace-cmp -g'
+            cd "$root/fuzz/afl"
+            cargo afl build --release --locked --bin "$target" --target-dir "$build/afl" \
+                --target "$(host_triple)"
+        )
+        ;;
+    honggfuzz)
+        (
+            c_flags '-fsanitize-coverage=trace-pc-guard,trace-cmp -g'
+            # honggfuzz's own engine: built by clang it needs the BlocksRuntime
+            # library, which few systems have.
+            export CC=gcc
+            cd "$root/fuzz/honggfuzz"
+            CARGO_TARGET_DIR=$build/honggfuzz HFUZZ_BUILD_ARGS=--locked \
+                cargo hfuzz build --bin "$target"
+        )
+        ;;
+    esac
+}
+
+binary() {
+    local engine=$1 target=$2
+    case $engine in
+    libfuzzer) echo "$build/libfuzzer/$(host_triple)/release/$target" ;;
+    afl) echo "$build/afl/$(host_triple)/release/$target" ;;
+    honggfuzz) echo "$build/honggfuzz/$(host_triple)/release/$target" ;;
+    esac
+}
+
+# The seed corpus of a target: this repository's seeds, and for `compile` also
+# the test and example programs that come with Umka.
+seed() {
+    local target=$1 directory=$2 file name
+    mkdir -p "$directory"
+    cp "$root/fuzz/seeds/$target"/* "$directory/"
+    [[ $target == compile ]] || return 0
+    local umka=$root/crates/rumka-sys/umka
+    while IFS= read -r -d '' file; do
+        name=${file#"$umka"/}
+        head -c "$MAX_LENGTH" "$file" >"$directory/${name//\//_}"
+    done < <(find "$umka/tests" "$umka/examples" -name '*.um' -print0)
+}
+
+# The files below a directory that are findings, sorted.
+findings() {
+    local directory
+    for directory in "$@"; do
+        [[ -d $directory ]] || continue
+        find "$directory" -maxdepth 1 -type f \
+            ! -name 'README*' ! -name '*.TXT' ! -name 'slow-unit-*'
+    done | sort
+}
+
+run_target() {
+    local engine=$1 target=$2 seconds=$3 state
+    [[ $seconds =~ ^[1-9][0-9]*$ ]] || fail "seconds must be a positive number"
+    mkdir -p "$4"
+    state=$(cd -- "$4" && pwd)
+    case $state/ in
+    "$root"/target/*) ;;
+    "$root"/*) fail "the state directory must not be in the source" ;;
+    esac
+    # A build that fails is no finding, so its status must not be 1.
+    local built=0
+    set +e
+    (
+        set -e
+        build_target "$engine" "$target"
+    )
+    built=$?
+    set -e
+    ((built == 0)) || fail "cannot build $target for $engine"
+    local program
+    program=$(binary "$engine" "$target")
+    [[ -x $program ]] || fail "no program at $program"
+
+    local seeds=$state/seeds dictionary=$root/fuzz/umka.dict
+    seed "$target" "$seeds"
+    local places=() before after status=0
+    case $engine in
+    libfuzzer)
+        mkdir -p "$state/corpus" "$state/artifacts"
+        places=("$state/artifacts")
+        before=$(findings "${places[@]}")
+        ASAN_OPTIONS=${ASAN_OPTIONS:-detect_leaks=1} "$program" \
+            "$state/corpus" "$seeds" \
+            -dict="$dictionary" \
+            -artifact_prefix="$state/artifacts/" \
+            -max_total_time="$seconds" \
+            -rss_limit_mb="$memory_mb" \
+            -malloc_limit_mb="$((memory_mb / 2))" \
+            -timeout=25 -max_len="$MAX_LENGTH" -print_final_stats=1 || status=$?
+        ;;
+    afl)
+        places=("$state/out/default/crashes" "$state/out/default/hangs")
+        before=$(findings "${places[@]}")
+        # AFL_AUTORESUME goes on with the queue in the output directory.
+        AFL_AUTORESUME=1 AFL_NO_AFFINITY=1 AFL_NO_UI=1 AFL_SKIP_CPUFREQ=1 \
+            AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1 \
+            cargo afl fuzz -i "$seeds" -o "$state/out" -x "$dictionary" \
+            -V "$seconds" -m "$memory_mb" -G "$MAX_LENGTH" -- "$program" || status=$?
+        ;;
+    honggfuzz)
+        mkdir -p "$state/corpus" "$state/crashes" "$state/work"
+        cp -n "$seeds"/* "$state/corpus/" || true
+        places=("$state/crashes")
+        before=$(findings "${places[@]}")
+        "$build/honggfuzz/honggfuzz" \
+            --input "$state/corpus" \
+            --workspace "$state/work" \
+            --crashdir "$state/crashes" \
+            --logfile "$state/honggfuzz.log" \
+            --dict "$dictionary" \
+            --run_time "$seconds" \
+            --threads 1 \
+            --rlimit_rss "$memory_mb" \
+            --max_file_size "$MAX_LENGTH" \
+            --timeout 25 \
+            --persistent --verbose \
+            -- "$program" || status=$?
+        ;;
+    esac
+    after=$(findings "${places[@]}")
+    local new
+    new=$(comm -13 <(printf '%s\n' "$before") <(printf '%s\n' "$after") | sed '/^$/d')
+    if [[ -n $new ]]; then
+        printf 'tools/fuzz: new findings:\n%s\n' "$new" >&2
+        exit 1
+    fi
+    ((status == 0)) || fail "$engine stopped with status $status and no finding"
+}
+
+mutants() {
+    local state
+    mkdir -p "$1"
+    state=$(cd -- "$1" && pwd)
+    case $state/ in
+    "$root"/target/*) ;;
+    "$root"/*) fail "the state directory must not be in the source" ;;
+    esac
+    cd "$root"
+    local status=0 extra=()
+    read -r -a extra <<<"${FUZZ_MUTANTS_ARGS:-}"
+    # cargo-mutants builds a copy of the source in TMPDIR, which would fill the
+    # memory of a system with its temporary files there. --iterate skips what an
+    # earlier run with this output directory caught.
+    mkdir -p "$state/tmp"
+    INSTA_UPDATE=no PROPTEST_CASES=${PROPTEST_CASES:-64} TMPDIR=$state/tmp \
+        env -u CARGO_TARGET_DIR \
+        cargo mutants --package rumka --test-package rumka,rumka-tests --test-tool nextest \
+        --jobs 1 --timeout 300 --iterate --output "$state" "${extra[@]}" || status=$?
+    case $status in
+    0) ;;
+    2 | 3) exit 1 ;; # Mutants that were missed, or that ran out of time.
+    *) fail "cargo-mutants stopped with status $status" ;;
+    esac
+}
+
+[[ $# -ge 1 ]] || usage
+command=$1
+shift
+case $command in
+list)
+    [[ $# -eq 0 ]] || usage
+    for engine in "${ENGINES[@]}"; do
+        for target in "${TARGETS[@]}"; do
+            echo "$engine $target"
+        done
+    done
+    ;;
+build)
+    [[ $# -ge 1 && $# -le 2 ]] || usage
+    is_one_of "$1" "${ENGINES[@]}" || usage
+    if [[ $# -eq 2 ]]; then
+        is_one_of "$2" "${TARGETS[@]}" || usage
+        build_target "$1" "$2"
+    else
+        for target in "${TARGETS[@]}"; do
+            build_target "$1" "$target"
+        done
+    fi
+    ;;
+run)
+    [[ $# -eq 4 ]] || usage
+    is_one_of "$1" "${ENGINES[@]}" || usage
+    is_one_of "$2" "${TARGETS[@]}" || usage
+    run_target "$@"
+    ;;
+mutants)
+    [[ $# -eq 1 ]] || usage
+    mutants "$1"
+    ;;
+*)
+    usage
+    ;;
+esac

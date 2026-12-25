@@ -1,0 +1,8 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: report(&error)
+---
+Compile
+some/folder/main.um:1:13: Unknown identifier x
+function: Some("main")
+line 1 column Some(13)

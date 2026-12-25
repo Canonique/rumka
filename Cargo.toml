@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+[workspace]
+resolver = "3"
+members = ["crates/rumka", "crates/rumka-sys", "crates/rumka-tests"]
+# The fuzz crates need their engines' build flags and are built on their own.
+exclude = ["fuzz"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+repository = "https://github.com/Canonique/rumka"
+authors = ["Canonique <contact@canonique.co>"]
+publish = ["canonique"]
+
+[workspace.dependencies]
+rumka = { path = "crates/rumka", version = "0.1.0", registry = "canonique" }
+rumka-sys = { path = "crates/rumka-sys", version = "0.1.0", registry = "canonique" }
+cc = "1.2"
+
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "warn"
+
+[profile.bench]
+debug = true

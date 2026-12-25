@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+// SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+// Renovate proposes the version updates of this repository. Dependabot keeps its alerts and its security updates;
+// its version updates are off, so that two bots do not open the same pull request.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended", "helpers:pinGitHubActionDigests"],
+
+  timezone: "Europe/Istanbul",
+  // Once a week, before the working day.
+  schedule: ["before 6am on monday"],
+
+  // A release is taken a week after it is published: one that turns out to be broken or malicious is usually
+  // withdrawn within days.
+  minimumReleaseAge: "7 days",
+
+  rebaseWhen: "conflicted",
+  prConcurrentLimit: 2,
+  prHourlyLimit: 2,
+  dependencyDashboard: true,
+  vulnerabilityAlerts: { enabled: false },
+
+  enabledManagers: ["github-actions", "cargo"],
+
+  packageRules: [
+    { matchManagers: ["github-actions"], groupName: "GitHub Actions" },
+    { matchManagers: ["cargo"], groupName: "Cargo crates" },
+    // The minimum Rust version is a promise to the users; a new one is decided by a person.
+    { matchDepNames: ["rust"], enabled: false },
+  ],
+}

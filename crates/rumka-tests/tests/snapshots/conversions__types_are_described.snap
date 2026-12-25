@@ -1,0 +1,11 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "seen.borrow().join(\"\\n\")"
+---
+S Struct TypeRef("S") size=88 integer=false enum=false any=false len=None element=None key=None value=None
+  a int8 at 0
+  b [2]^str at 8
+  c map[int]bool at 24
+  d Color at 40
+  e interface at 48
+  f fn (int) |...| at 64

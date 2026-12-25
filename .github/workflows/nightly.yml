@@ -1,0 +1,107 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# What is too slow or too scarce for every pull request.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  INSTA_UPDATE: "no"
+
+jobs:
+  macos:
+    name: Test (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15-intel]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-nextest*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-nextest-0.9.154
+
+      - name: Tools
+        run: cargo install --locked cargo-nextest@0.9.154
+
+      - name: Test
+        run: |
+          cargo nextest run --locked --profile ci --workspace
+          cargo test --locked --workspace --doc
+
+  fuzz:
+    name: Fuzz (${{ matrix.engine }} ${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [afl, honggfuzz]
+        target: [compile, values]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-afl*
+            ~/.cargo/bin/cargo-hfuzz*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+            ~/.local/share/afl.rs
+          key: tools-${{ runner.os }}-${{ runner.arch }}-${{ matrix.engine }}-afl-0.19.2-hfuzz-0.5.63
+
+      - name: AFL++
+        if: matrix.engine == 'afl'
+        run: |
+          cargo install --locked cargo-afl@0.19.2
+          cargo afl config --build --force
+
+      - name: honggfuzz
+        if: matrix.engine == 'honggfuzz'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes binutils-dev libunwind-dev liblzma-dev
+          cargo install --locked honggfuzz@0.5.63
+
+      - name: Fuzz
+        env:
+          ENGINE: ${{ matrix.engine }}
+          TARGET: ${{ matrix.target }}
+          CARGO_BUILD_JOBS: "4"
+        run: tools/fuzz run "$ENGINE" "$TARGET" 600 "target/state/$ENGINE-$TARGET"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: findings-${{ matrix.engine }}-${{ matrix.target }}
+          path: target/state/${{ matrix.engine }}-${{ matrix.target }}

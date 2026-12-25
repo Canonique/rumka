@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: "interpreter.call::<String>(\"g\", ()).unwrap()"
+---
+a fiber other than the main one is running, which cannot be called into

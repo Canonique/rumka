@@ -1,0 +1,6 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "text.join(\"\\n\")"
+---
+the str is not valid UTF-8; read it as CString
+argument 1 of estr: a str cannot hold a NUL character

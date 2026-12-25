@@ -1,0 +1,8 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "compile_error(\"fn main() {\\n    x := (1 + \\n}\")"
+---
+Compile
+main.um:3:1: Illegal expression
+function: Some("main")
+line 3 column Some(1)

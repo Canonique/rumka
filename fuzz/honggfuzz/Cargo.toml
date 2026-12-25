@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# The honggfuzz mains of the targets.
+[package]
+name = "rumka-fuzz-honggfuzz"
+version = "0.0.0"
+edition = "2024"
+license = "BSD-3-Clause OR CC0-1.0"
+publish = false
+
+[dependencies]
+honggfuzz = "0.5"
+rumka-fuzz-targets = { path = "../targets" }
+
+[workspace]

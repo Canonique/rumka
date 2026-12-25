@@ -1,0 +1,17 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "probe.0.join(\"\\n\")"
+---
+expected a bool, found a value of type int
+expected a char, found a value of type int
+expected a real, found a value of type int
+expected a str, found a value of type int
+expected an array, a map or a struct, found a value of type int
+expected an array, a map or a struct, found a value of type int
+expected an array, found a value of type int
+expected a struct, found a value of type int
+expected a struct, found a value of type int
+expected a map, found a value of type int
+expected a pointer or an interface, found a value of type int
+expected a function, found a value of type int
+expected alloc::string::String, found a value of type int

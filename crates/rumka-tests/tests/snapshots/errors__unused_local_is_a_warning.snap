@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "warnings.join(\"\\n\")"
+---
+main.um:2:1: warning: Identifier y is not used

@@ -1,0 +1,20 @@
+---
+source: crates/rumka-tests/tests/probes.rs
+expression: table
+---
+int: (), i8, i64, Value
+uint8: (), i64, u8, u64, Value
+bool: (), bool, Value
+char: (), Char, Value
+real32: (), f32, f64, Value
+real: (), f32, f64, Value
+str: (), String, CString, Value, bytes()
+[]int: (), Vec<i64>, Value, len(), items()
+[3]int: (), Vec<i64>, [i64; 3], Value, len(), items()
+[]str: (), Value, len(), items()
+map[str]int: (), HashMap<String, i64>, BTreeMap<String, i64>, Value, len(), entries()
+struct { a: int; b: str }: (), (i64, String), Value, len(), fields(), field("a")
+^int: (), Option<i64>, Value, deref()
+any: (), Option<i64>, Value, deref()
+fn (): (), Function, Value, function()
+fiber: ()

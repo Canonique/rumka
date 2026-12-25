@@ -1,0 +1,11 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: report(&interpreter.run().unwrap_err())
+---
+Runtime
+lib.um:3: Index 5 is out of range 0...0
+function: Some("inner")
+line 3 column None
+  lib.um:3: in inner
+  lib.um:6: in outer
+  main.um:3: in main

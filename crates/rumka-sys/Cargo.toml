@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-2-Clause
+
+[package]
+name = "rumka-sys"
+description = "Umka, the embeddable scripting language, built from source, with raw bindings"
+# The build metadata names the C library the crate carries.
+version = "0.1.0+umka.2.0.0"
+license = "BSD-2-Clause"
+readme = "README.md"
+keywords = ["umka", "scripting", "ffi", "interpreter", "embedding"]
+categories = ["external-ffi-bindings"]
+links = "umka"
+build = "build.rs"
+include = [
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/THIRD-PARTY-NOTICES.md",
+    "/vendor.txt",
+    "/PATENTS.md",
+    "/LICENSES/*.txt",
+    "/build.rs",
+    "/src/**/*.rs",
+    "/shim/*.c",
+    "/shim/*.h",
+    "/umka/LICENSE",
+    "/umka/src/*.c",
+    # The command-line program of Umka, which the library does not build.
+    "!/umka/src/umka.c",
+    "/umka/src/*.h",
+]
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+cc.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# Daily, so that a new advisory shows without a commit.
+name: Audit
+
+on:
+  schedule:
+    - cron: "29 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: cargo audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Toolchain
+        run: rustup default stable
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/bin/cargo-audit*
+            ~/.cargo/.crates.toml
+            ~/.cargo/.crates2.json
+          key: tools-${{ runner.os }}-${{ runner.arch }}-audit-0.23.0
+
+      - name: Tools
+        run: cargo install --locked cargo-audit@0.23.0
+
+      - name: Audit
+        run: |
+          for lock in Cargo.lock fuzz/Cargo.lock fuzz/afl/Cargo.lock fuzz/honggfuzz/Cargo.lock; do
+            cargo audit --file "$lock"
+          done

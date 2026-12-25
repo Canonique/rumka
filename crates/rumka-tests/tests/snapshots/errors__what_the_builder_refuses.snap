@@ -1,0 +1,18 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "text.join(\"\\n\")"
+---
+the name of the main file is empty
+the main file holds a NUL character
+the source holds a NUL character
+the path of the main file is longer than the 254 bytes Umka holds
+the stack size must be 4096 to 16777216 slots
+the stack size must be 4096 to 16777216 slots
+an argument holds a NUL character
+the name of a module is empty
+the source of a module holds a NUL character
+there is a module named m.um already
+there is a module named std.um already
+`a b` is not an Umka name
+there is a function named `f` already
+there is a function named `rtlgetenv` already

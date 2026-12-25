@@ -1,0 +1,12 @@
+import "m.um"
+import "std.um"
+fn h0()
+fn h1(a: int, b: str): real
+fn h2(v: []int): []any
+fn h3(v: any): any
+fn h4(f: fn (), p: ^int): (int, bool)
+fn main() {
+    h0()
+    n, s := m::f(m::T{a: m::c})
+    printf("%v %v %v %v\n", h1(n, s), h2([]int{1}), h3(main), std::argc())
+}

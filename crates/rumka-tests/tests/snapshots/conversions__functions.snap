@@ -1,0 +1,5 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: error.to_string()
+---
+argument 1 of efn: a function of type fn () cannot be used as fn (): int

@@ -1,0 +1,7 @@
+# The release of Umka that umka/ holds, as released; tools/vendor-umka.sh checks it.
+version = 2.0
+tag = v2.0
+commit = 5381aeeb9243f77ebb7934170fa772da8e702a31
+released = 2026-12-18
+url = https://github.com/vtereshkov/umka-lang/archive/refs/tags/v2.0.tar.gz
+sha256 = 73c00c93070fb009dd716f41780e53b5b52d3e77bbec45ae3aee82b828cc75ca

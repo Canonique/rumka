@@ -1,0 +1,10 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "run_error(\"fn main() {\\n    exit(0)\\n}\")"
+---
+Exit
+main.um:2: exit(0)
+function: Some("main")
+line 2 column None
+exit code 0
+  main.um:2: in main

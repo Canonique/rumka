@@ -1,0 +1,78 @@
+error[E0277]: the trait bound `PathBuf: FromUmka` is not satisfied
+ --> tests/ui/unsupported_types_of_a_typed_call.rs:6:32
+  |
+6 |     let _ = interpreter.call::<std::path::PathBuf>("f", (1,));
+  |                         ----   ^^^^^^^^^^^^^^^^^^ the trait `FromUmka` is not implemented for `PathBuf`
+  |                         |
+  |                         required by a bound introduced by this call
+  |
+  = help: the following other types implement trait `FromUmka`:
+            ()
+            (A,)
+            (A, B)
+            (A, B, C)
+            (A, B, C, D)
+            (A, B, C, D, E)
+            (A, B, C, D, E, F)
+            (A, B, C, D, E, F, G)
+          and $N others
+note: required by a bound in `Interpreter::call`
+ --> $WORKSPACE/crates/rumka/src/interp.rs
+  |
+  | impl Interpreter {
+...
+  |     pub fn call<R: FromUmka>(&self, name: &str, args: impl IntoArgs) -> Result<R> {
+  |                    ^^^^^^^^ required by this bound in `Interpreter::call`
+
+error[E0277]: the trait bound `Duration: ToUmka` is not satisfied
+ --> tests/ui/unsupported_types_of_a_typed_call.rs:7:43
+  |
+7 |     let _ = interpreter.call::<i64>("f", (std::time::Duration::ZERO,));
+  |                         ----              ^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `ToUmka` is not implemented for `Duration`
+  |                         |
+  |                         required by a bound introduced by this call
+  |
+  = help: the following other types implement trait `ToUmka`:
+            &T
+            ()
+            (A,)
+            (A, B)
+            (A, B, C)
+            (A, B, C, D)
+            (A, B, C, D, E)
+            (A, B, C, D, E, F)
+          and $N others
+  = note: required for `(Duration,)` to implement `IntoArgs`
+note: required by a bound in `Interpreter::call`
+ --> $WORKSPACE/crates/rumka/src/interp.rs
+  |
+  | impl Interpreter {
+...
+  |     pub fn call<R: FromUmka>(&self, name: &str, args: impl IntoArgs) -> Result<R> {
+  |                                                            ^^^^^^^^ required by this bound in `Interpreter::call`
+
+error[E0277]: the trait bound `{integer}: IntoArgs` is not satisfied
+ --> tests/ui/unsupported_types_of_a_typed_call.rs:9:42
+  |
+9 |     let _ = interpreter.call::<i64>("f", 1);
+  |                         ----             ^ the trait `IntoArgs` is not implemented for `{integer}`
+  |                         |
+  |                         required by a bound introduced by this call
+  |
+  = help: the following other types implement trait `IntoArgs`:
+            &[Value]
+            ()
+            (A,)
+            (A, B)
+            (A, B, C)
+            (A, B, C, D)
+            (A, B, C, D, E)
+            (A, B, C, D, E, F)
+          and $N others
+note: required by a bound in `Interpreter::call`
+ --> $WORKSPACE/crates/rumka/src/interp.rs
+  |
+  | impl Interpreter {
+...
+  |     pub fn call<R: FromUmka>(&self, name: &str, args: impl IntoArgs) -> Result<R> {
+  |                                                            ^^^^^^^^ required by this bound in `Interpreter::call`

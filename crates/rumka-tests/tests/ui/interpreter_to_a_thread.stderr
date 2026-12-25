@@ -1,0 +1,23 @@
+error[E0277]: `Rc<rumka::interp::Inner>` cannot be sent between threads safely
+ --> tests/ui/interpreter_to_a_thread.rs:6:24
+  |
+6 |     std::thread::spawn(move || interpreter.run());
+  |     ------------------ -------^^^^^^^^^^^^^^^^^^
+  |     |                  |
+  |     |                  `Rc<rumka::interp::Inner>` cannot be sent between threads safely
+  |     |                  within this `{closure@$DIR/tests/ui/interpreter_to_a_thread.rs:6:24: 6:31}`
+  |     required by a bound introduced by this call
+  |
+  = help: within `{closure@$DIR/tests/ui/interpreter_to_a_thread.rs:6:24: 6:31}`, the trait `Send` is not implemented for `Rc<rumka::interp::Inner>`
+note: required because it appears within the type `Interpreter`
+ --> $WORKSPACE/crates/rumka/src/interp.rs
+  |
+  | pub struct Interpreter {
+  |            ^^^^^^^^^^^
+note: required because `interpreter` is used within this closure
+ --> tests/ui/interpreter_to_a_thread.rs:6:32
+  |
+6 |     std::thread::spawn(move || interpreter.run());
+  |                                ^^^^^^^^^^^
+note: required by a bound in `spawn`
+ --> $RUST/std/src/thread/functions.rs

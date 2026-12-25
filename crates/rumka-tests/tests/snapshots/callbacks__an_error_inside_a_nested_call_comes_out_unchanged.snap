@@ -1,0 +1,9 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: report(&interpreter.run().unwrap_err())
+---
+Runtime
+main.um:4: Pointer is null
+function: Some("bad")
+line 4 column None
+  main.um:4: in bad

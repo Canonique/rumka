@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+# The integration tests, properties, compile-fail tests and benchmarks of rumka.
+# A crate of its own, so that their dependencies reach neither the published
+# manifest of rumka nor its minimum Rust version.
+[package]
+name = "rumka-tests"
+version = "0.0.0"
+publish = false
+license = "BSD-3-Clause OR CC0-1.0"
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+rumka.workspace = true
+rumka-sys.workspace = true
+
+[dev-dependencies]
+criterion = { version = "0.7", default-features = false, features = ["cargo_bench_support"] }
+insta = "1.43"
+proptest = { version = "1.7", default-features = false, features = ["std", "fork", "timeout", "bit-set"] }
+trybuild = "1.0"
+
+[[bench]]
+name = "interpreter"
+harness = false
+
+[lints]
+workspace = true

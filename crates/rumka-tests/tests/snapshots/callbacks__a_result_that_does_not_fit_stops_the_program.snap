@@ -1,0 +1,9 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: report(&interpreter.run().unwrap_err())
+---
+Conversion
+main.um:3: result of big: 300 does not fit in uint8
+function: Some("main")
+line 3 column None
+  main.um:3: in main

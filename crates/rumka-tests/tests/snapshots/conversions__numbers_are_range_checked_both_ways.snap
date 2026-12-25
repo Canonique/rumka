@@ -1,0 +1,11 @@
+---
+source: crates/rumka-tests/tests/conversions.rs
+expression: "text.join(\"\\n\")"
+---
+argument 1 of eint8: 128 does not fit in int8
+argument 1 of eint8: -129 does not fit in int8
+argument 1 of euint: -1 does not fit in uint
+256 is out of range for u8
+-1 is out of range for u64
+18446744073709551615 is out of range for i64
+argument 1 of ereal32: 0.1 cannot be held exactly by real32

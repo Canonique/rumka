@@ -1,0 +1,11 @@
+---
+source: crates/rumka-tests/tests/callbacks.rs
+expression: "text.join(\"\\n\")"
+---
+main.um:1: the prototype of host function `f` does not fit: it has 1 parameter, the host function takes 2
+main.um:1: the prototype of host function `f` does not fit: it has 3 parameters, the host function takes 2
+main.um:1: the prototype of host function `f` does not fit: parameter 1 is int, which alloc::string::String cannot be read from
+main.um:1: the prototype of host function `f` does not fit: parameter 2 is real, which i64 cannot be read from
+main.um:1: the prototype of host function `f` does not fit: the result is int, which f64 cannot be written as
+main.um:1: the prototype of host function `f` does not fit: the result is void, which f64 cannot be written as
+main.um:1: the prototype of host function `f` does not fit: parameter 1 is ^str, which alloc::string::String cannot be read from

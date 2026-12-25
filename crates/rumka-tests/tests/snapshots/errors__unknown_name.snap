@@ -1,0 +1,8 @@
+---
+source: crates/rumka-tests/tests/errors.rs
+expression: "compile_error(\"fn main() {\\n\\n    nothing()\\n}\")"
+---
+Compile
+main.um:3:5: Unknown identifier nothing
+function: Some("main")
+line 3 column Some(5)

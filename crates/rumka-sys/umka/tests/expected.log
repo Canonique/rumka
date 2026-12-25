@@ -1,0 +1,1027 @@
+
+
+>>> Parsing
+
+OK
+OK
+OK
+OK
+
+
+>>> Printing
+
+7 [42 43] 6.000000 {"Hello": 3.14 "World": 0.333333}
+7 [42 43] 6.000000 {"Hello": 3.14 "World": 0.333333}
+7 [42 43] 6.000000 {"Hello": 3.14 "World": 0.333333}
+п
+-5    -1 4000000000 7 ff
+
+
+>>> Binary file I/O
+
+Hello World
+8 8 0 "Pointers cannot be read or written" | 8 8 0 0 | 12345 12345
+24 4 0 "Pointers cannot be read or written" | 24 4 | [2 4 6] [7 8]
+
+
+>>> Dynamic arrays - 1
+
+a: 0/0 5/7 10/14 15/21 20/28 25/35 30/42 35/49 40/56 45/63
+a: 0/0 5/7 10/14 15/21 20/28 25/35 30/42 35/49 40/56 45/63 666/777
+b: 0/0 5/7 10/14 15/21 20/28 25/35 30/42 35/49 40/56 45/63 666/777
+e: 0/0 5/7 10/14 15/21 20/28 25/35 30/42 35/49 40/56 45/63 666/777 876/765
+e: 0/0 5/7 10/14 15/21 25/35 30/42 35/49 40/56 45/63 666/777 876/765
+saved: 0/0 5/7 10/14 15/21 20/28 25/35 30/42 35/49 40/56 45/63 666/777 876/765
+c: [3 4 5 6 7]
+d: [[666 777] [888 999] [444 555]]
+["Hello " "World"]
+["Hello " "My Wonderful" "World"]
+["Hello " ", " "My Wonderful" "World"]
+["Oh, " "Hello " ", " "My Wonderful" "World"]
+["Oh, " "Hello " ", " "My Wonderful" "World" "!"]
+[42 43]
+["Hallo Welt" "Salut le Monde"] ["Salut le Monde" "Privet Mir"] ["Hallo Welt" "Salut le Monde"] []
+[[5 7] [10 12]] [[5 7] [9 11]]
+[1 2]
+[1 2]
+
+
+>>> Dynamic arrays - 2
+
+foo: ["Hello World" "Hallo Welt" "Salut le Monde"]
+foo: Hallo Welt = Hallo Welt : true
+foo: Salut le Monde = Salut le Monde : true
+bar: [[3 5] [4 6 -8] [9] [] []] = [[3 5] [4 6 -8] [9] [] []]
+[5 7 9 11 13 15 17]
+true false
+["Hello World" "Privet Mir" "Ha-ha" "Ho-ho"]
+
+
+>>> Dynamic arrays - 3
+
+[2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17]
+[2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]
+[2 4 5 6 7 8 9 10 11 12 13 14 15 16]
+[2 4 5 6 7 8 9 10 11 12 13 14 15 16 22 23]
+[2 4 5 6 7 8 9 10 11 12 13 14 15 16 22 23 66 77 67 78 68 79 69 80 70 81 71 82 72 83 73 84 74 85 75 86]
+[[1 2 3] [4 5 6] [7 8.5]]
+['H' 'a' 'h' 'a' 'h' 'a' '-' 'H' 'o' 'h' 'o' 'h' 'o']
+['H' 'a' 'h' 'a' 'h' 'a']
+Vasiliy says Hello World 
+Umka says Meow Purr Meow 
+
+
+>>> Strings
+
+
+Test 1
+
+Left trimming
+"Hello World"
+"Hello World"
+"Hello World   "
+"Hello World   "
+""
+""
+Right trimming
+"Hello World"
+"  Hello World"
+"Hello World"
+" 	Hello World"
+""
+""
+Left & right trimming
+"Hello World"
+"Hello World"
+"Hello World"
+"Hello World"
+""
+""
+
+Test 2
+
+aaa
+    bb
+c
+
+    //
+    /*
+    "\\\"
+    
+[97 97 97 10 32 32 32 32 98 98 10 99 10 10 32 32 32 32 47 47 10 32 32 32 32 47 42 10 32 32 32 32 34 92 92 92 34 10 32 32 32 32]
+
+Hello
+World\n
+
+Test 3
+
+0 3 10 -1 17 0
+true true false false true
+-1 -1 false false
+
+
+>>> Fibers
+
+P0:0 C0:0,0 G0:0,0 C0:0,0 G1:0,19 C0:0,11 G2:0,38 C0:0,22 G3:0,57 C0:0,33 G4:0,76 C0:0,44 G5:0,95 C0:0,55 G6:0,114 C0:0,66 G7:0,133 C0:0,77 G8:0,152 C0:0,88 G9:0,171
+P1:0 C1:7,99 G10:7,0 C1:7,110 G11:7,19 C1:7,121 G12:7,38 C1:7,132 C1:7,132 C1:7,132 C1:7,132 C1:7,132 C1:7,132 C1:7,132
+P2:3 C2:14,132 C2:14,132 C2:14,132 C2:14,132 C2:14,132 C2:14,132 C2:14,132 C2:14,132 C2:14,132 C2:14,132
+P3:6 C3:21,132 C3:21,132 C3:21,132 C3:21,132 C3:21,132 C3:21,132 C3:21,132 C3:21,132 C3:21,132 C3:21,132
+P4:9 C4:28,132 C4:28,132 C4:28,132 C4:28,132 C4:28,132 C4:28,132 C4:28,132 C4:28,132 C4:28,132 C4:28,132
+P5:12
+P6:12
+P7:12
+P8:12
+P9:12
+
+
+>>> Fibers - 2
+
+42
+Unreferenced fiber is alive
+
+
+>>> Functional tools
+
+Array = [3 7 1 -4 2 5]
+Sum of all squares less than 30 = 55 
+
+
+>>> Garbage collection - 1
+
+Item pointer: 7
+Struct copy: 2, closure: 3, map: 4, interface: 5, global: 6
+List: 100000 nodes, sum 4999950000
+
+
+>>> Garbage collection - 2
+
+999999
+List: freed
+99999
+Cycle: freed
+11000
+Recursion: freed
+
+
+>>> Interfaces - 1
+
+proc_fooable:
+   foo: 3, 5, 7
+proc_fooable_barable:
+   foo: 3, 5, 9
+   bar: 3, 5, 11
+proc_fooable:
+   foo: 3, 5, 7
+
+
+>>> Interfaces - 2
+
+["red" "green" "blue" "yellow" "gray" "brown" "black" "cyan" "magenta" "white"]
+["black" "blue" "brown" "cyan" "gray" "green" "magenta" "red" "white" "yellow"]
+
+
+>>> Interfaces - 3
+
+woof {woof_count: 2}
+meow {meow_count: 2}
+meow {meow_count: 2}
+woof {woof_count: 2}
+meow {meow_count: 2}
+meow {meow_count: 2}
+woof {woof_count: 2}
+meow {meow_count: 2}
+meow {meow_count: 2}
+woof {woof_count: 2}
+
+
+>>> Interfaces - 4
+
+{min: [3 3] max: [8 8]}
+{parts: [{min: [3 3] max: [8 8]} {min: [5 5] max: [7 9]}]}
+
+
+>>> Struct embedding
+
+1 ["a"] "base" 6 "base #1 ["a"]"
+7 "sq" 20 "base #7 ["b"]"
+{Rect: {Base: {id: 7 tags: ["b"]} w: 5 h: 4} label: "sq"}
+"three" 3 "base"
+"base" 6 "base #1 ["a"]"
+"sq" 20 "base #7 ["b"]"
+"base" 0 "base #0 []"
+"sq" 20 "base #7 ["b"]"
+"heap" "base #0 ["x" "y"]"
+4 5 "base" 2026 "now"
+
+
+>>> Maps - 1
+
+
+Test 1
+Population of Russia was 146.73 million. Now it is 146.75 million
+234 countries and regions, FNV-1a hash 11177778866114781203
+
+Countries and regions more populous than Russia:
+                                  AFRICA: 1337.92
+                                    ASIA: 4625.93
+                              Bangladesh: 169.81
+                                  Brazil: 211.81
+                         CENTRAL-AMERICA: 178.61
+                                   China: 1402.38
+                               EAST-ASIA: 1641.06
+                          EASTERN-AFRICA: 444.97
+                          EASTERN-EUROPE: 291.90
+                                  EUROPE: 746.62
+                                   India: 1400.10
+                               Indonesia: 271.74
+         LATIN-AMERICA-AND-THE-CARIBBEAN: 651.04
+                           MIDDLE-AFRICA: 179.76
+                         NORTHERN-AFRICA: 244.34
+                        NORTHERN-AMERICA: 368.19
+                                 Nigeria: 206.14
+                                Pakistan: 220.94
+                           SOUTH-AMERICA: 429.19
+                              SOUTH-ASIA: 1967.13
+                          SOUTHEAST-ASIA: 661.85
+                         SOUTHERN-EUROPE: 153.25
+                           United-States: 329.88
+                          WESTERN-AFRICA: 401.12
+                            WESTERN-ASIA: 280.93
+                          WESTERN-EUROPE: 195.48
+                                   WORLD: 7772.85
+
+Test 2
+Pushkin
+
+Shakespeare
+Goethe
+Pushkin
+Tolstoy
+{[1564 1616]: "Shakespeare" [1749 1832]: "Goethe" [1828 1910]: "Tolstoy"}
+
+Test 3
+Test passed
+
+
+>>> Maps - 2
+
+
+Test 1
+true
+false
+"English EN" "" ""
+["Hello World" "Privet Mir" "Salut le Monde"]
+true
+{"Hello World": "English EN" "Privet Mir": "" "Salut le Monde": ""}
+
+Test 2
+"Better" "" "Good"
+3 [{x: 5 y: 7} {x: 11 y: 12} {x: 42 y: 23}]
+{{x: 5 y: 7}: "Good" {x: 11 y: 12}: "" {x: 42 y: 23}: "Better"}
+"Better"
+
+Test 3
+false
+true 20
+{1915: 20}
+
+Test 4
+"OK"
+{[2 5]: "OK" [7 9]: "Also OK" [13 15]: "So-so" [57 89]: "Nice"}
+[2 5] "OK"
+[7 9] "Also OK"
+[13 15] "So-so"
+[57 89] "Nice"
+
+Test 5
+{17: 42 19: 53}
+
+Test 6
+{"e": [2.72 5.44] "one": [1 2] "pi": [3.14 6.28] "ten": [10 20]}
+{"e": [2.72 5.44] "pi": [3.14 6.28] "ten": [10 20]}
+{"e": [2.72 5.44] "one": [1 2] "ten": [10 20]}
+
+Test 7
+OK
+
+Test 8
+{["Abc" "def"]: 6 ["abc" "Def"]: 4 ["abc" "def"]: 5}
+{["Abc" "def"]: 6 ["abc" "Def"]: 4 ["abc" "def"]: 5}
+
+Test 9
+{0: "hello" 18446744073709551615: "world"}
+
+Test 10
+[a 10][b 20][c 30]
+{"a": 10 "b": 20 "d": 4}
+["a" "b" "d"] ["a" "b" "d" "e"] true ["f"]
+
+
+>>> Multiple returns
+
+-3 [6 9] true
+-4 [8 12] false
+[3 2] [7 6] [9 8]
+[9 8] [3 2] [7 6]
+[9 8] [3 2] [7 6]
+Hello World
+World Hello
+23 45.6 "Hello" 'z'
+['a' 'b'] ['c' 'd'] ['e' 'f']
+12 -3 17
+8.5 "43"
+
+
+>>> Multiple returns - 2
+
+
+Test 1
+5 6 "A" 7
+
+Test 2
+Validation: The quick brown fox jumps over the lazy dog
+
+
+>>> Error handling
+
+4
+Error: Empty string (code -2) from "foo":
+    foo: (5)
+    fooTest: (11)
+    test: (25)
+    main: (82)
+9
+
+
+>>> Language tour
+
+Arr: [2.3 -2.05 2.38]
+Got 42
+3 is odd
+1
+2
+4
+8
+16
+32
+64
+128
+len = 4
+4.680
+Arr: [0.5 0.7 0.9]
+Code 42
+Parent: i=0 buf=0
+Child : i=0 buf=0
+Parent: i=1 buf=0
+Child : i=1 buf=7
+Parent: i=2 buf=3
+Child : i=2 buf=14
+Parent: i=3 buf=6
+Child : i=3 buf=21
+Parent: i=4 buf=9
+Child : i=4 buf=28
+Parent: i=5 buf=12
+Parent: i=6 buf=35
+Parent: i=7 buf=42
+Parent: i=8 buf=49
+Parent: i=9 buf=56
+
+String representation:
+3
+2.38
+0.138015
+"Hello World"
+0
+"Hello World!"
+[2.3 -2.05 2.38]
+[[0 0 0 0 0] [0 0 0 0 0] [0 0 0 0 0] [10 20 30 40 50]]
+{"Hello Umka": 3.14}
+{q: [1 0 0 0] normalized: true}
+4.68
+0.57735
+'a'
+[0.5 0.7 0.9]
+
+
+>>> Type equivalence
+
+    ...passed
+
+
+>>> Constant folding
+
+-1.47906 2 true true
+[false true false true]
+[false true false true]
+false false true true true false
+
+
+>>> Item pointers
+
+15
+[[0 0] [1 2] [2 4] [3 6] [4 8] [5 10]]
+[0 0]
+[1 2]
+[2 4]
+[3 6]
+[4 8]
+[5 10]
+
+
+>>> Safe type casts
+
+false true false true false true
+42
+true false true false false true
+[42 13 0 0 0 0 0 0]
+[1 5 7 10]
+[1 4 7]
+Hey Hello
+['H' 'e' 'l' 'l' 0x00] Hell
+HellHell
+HellHell
+[72 101 108 108 111 44 32 66 114 97 118 101 32 78 101 119 32 87 111 114 108 100 33]
+[72 101 108 108 111 44 32 208 180 208 184 208 178 208 189 209 139 208 185 32 208 189 208 190 208 178 209 139 208 185 32 208 188 208 184 209 128 33]
+Hello, Brave New World!
+Hello, дивный новый мир!
+['P' 'Q'] "PQ" 2 2
+['P' 'Q' 0x00 'R'] "PQ" 4 2
+{a: 4 b: 258} {a: 4 b: 258} true
+-1 -1
+-1 -1
+-1 -1
+-1 -1
+-1 -1
+9223372036854775808 9223372036854775808
+9223372036854775808 9223372036854775808
+-9223372036854775808 -9223372036854775808
+
+
+>>> Non-local scope
+
+86
+
+
+>>> Byte conversions
+
+{x: 23 y: -6}
+[23 0 250 255]
+[23 0 251 255]
+{x: 23 y: -5}
+[23 0 251 255] [104 105] 0
+[1 0 254 255] [1 -2] 0
+
+
+>>> UTF-8 - 1
+
+61 41f 440
+string: ▀€$¢
+bytes: 9
+characters: 4
+▀: U+2580
+€: U+20ac
+$: U+24
+¢: U+a2
+reconstructed string: ▀€$¢
+
+string: Привет, мир!
+bytes: 21
+characters: 12
+П: U+41f
+р: U+440
+и: U+438
+в: U+432
+е: U+435
+т: U+442
+,: U+2c
+ : U+20
+м: U+43c
+и: U+438
+р: U+440
+!: U+21
+reconstructed string: Привет, мир!
+
+string: Hello, 世界
+bytes: 13
+characters: 9
+H: U+48
+e: U+65
+l: U+6c
+l: U+6c
+o: U+6f
+,: U+2c
+ : U+20
+世: U+4e16
+界: U+754c
+reconstructed string: Hello, 世界
+
+
+
+>>> UTF-8 - 2
+
+Test passed
+
+
+>>> Imports - 1
+
+Utils from lib 1
+Utils from lib 2
+Utils from lib 1
+Utils from lib 2
+
+
+>>> Imports - 2
+
+42 43 1 "Hello" [1 2 3] 0.693147
+
+
+>>> Imports - 3
+
+A name: a.um
+
+
+>>> Closures - 1
+
+running by_name_eq with name : Foo
+running by_name_eq with name : "Foo" and person : {
+    name: "Foo"
+    age: 24
+    sex: "M"
+}
+running by_name_eq with name : "Foo" and person : {
+    name: "Bar"
+    age: 23
+    sex: "M"
+}
+running by_name_eq with name : "Foo" and person : {
+    name: "FooBar"
+    age: 23
+    sex: "F"
+}
+[true false false]
+
+
+>>> Closures - 2
+
+8
+84
+   g: s = ["Hello" "World" "!"]
+45
+20
+30
+4
+8
+
+
+>>> Closures - 3
+
+Fibonacci number 1 = 1
+Fibonacci number 2 = 1
+Fibonacci number 3 = 2
+Fibonacci number 4 = 3
+Fibonacci number 5 = 5
+Fibonacci number 6 = 8
+Fibonacci number 7 = 13
+Fibonacci number 8 = 21
+Fibonacci number 9 = 34
+Fibonacci number 10 = 55
+
+
+>>> Null strings
+
+s2 = 
+"" "" "" "Hello "
+[]
+len = 0, 6  cap = 0, 7
+Hello 
+true false true
+false true false
+"" "" "Hello " "Hello "
+true false true
+true false true
+"!!!" "" "Hello ???" "Hello "
+false true false
+false true false
+20 xxxxxxxxxxxxxxxxxxxx
+
+[]
+len = 0
+
+[]
+len = 0
+
+["Hello" "World"]
+    Item #0 = "Hello"
+    Item #1 = "World"
+len = 2
+
+[]
+len = 0
+
+["Hello" "World"]
+    Item #0 = "Hello"
+    Item #1 = "World"
+len = 2
+
+["Hello" "World"]
+    Item #0 = "Hello"
+    Item #1 = "World"
+len = 2
+
+["World"]
+    Item #0 = "World"
+len = 1
+
+[]
+len = 0
+
+["" ""] ["Hello" "World"]
+""
+
+{}
+len = 0
+
+{"Haha": "Hoho" "Hehe": "Huhu"}
+    Item "Haha" = "Hoho"
+    Item "Hehe" = "Huhu"
+len = 2
+
+{"Hello": "World"}
+    Item "Hello" = "World"
+len = 1
+
+{"Bubu": "Bobo"}
+    Item "Bubu" = "Bobo"
+len = 1
+false true
+
+
+>>> Variadic functions
+
+>> expected  12 "Hello World" [true false true true] 
+>> should work with no values 
+Four averages: 5.23333 3.14 0 -1 
+Greeting {data: " Hello World"} {data: " Hello World Salut le Monde"} 
+[7]
+[7]
+[7]
+
+
+>>> Default parameters
+
+foo: Hello
+foo: World
+2 3.14 true {x: 5 y: 7} [7 8] "foo: Hello" null
+2 6.28 true {x: 5 y: 7} [7 8] "foo: Hello" null
+2 6.28 false {x: 5 y: 7} [7 8] "foo: Hello" null
+2 6.28 false {x: 42 y: 43} [7 8] "foo: Hello" null
+2 6.28 false {x: 42 y: 43} [9 10 11] "foo: Hello" null
+2 6.28 false {x: 42 y: 43} [9 10 11] "foo: Hello" ["ah" "oh"]
+[1 2 3]
+[1 2 3]
+[1 2 3]
+{names: ["nobody"]} {names: []}
+{names: ["visitor #6"]} {names: []}
+{names: ["visitor #10"]} {names: []}
+
+
+>>> Date/time
+
+0
+2022-10-02 15:13:32
+
+
+>>> Untyped literals
+
+[2 4 -3.14]
+[[12 13] [44 47] [0 -6]]
+{w: 200 h: 100}
+{[3 7]: [] [5 7]: ["Hello" "World"] [11 3]: ["Psst!"]}
+[3 8 14]
+["Haha" "Hoho"]
+[2 4]
+true
+["Meow" "Moo"]
+{w: 300 h: 400}
+[42 9 11]
+[[3 6] [5 7]]
+
+
+>>> Ternary operator
+
+42 17
+42 17
+0: 5 6 7.000000 8.000000 9 10 
+1: 15 16 and nothing more
+3: [-4 12]
+4: [3 5.5 7]
+train! train!
+
+
+>>> Type switches
+
+int: 42 + 5 = 47
+str: 42 + 5 = 425
+[]real: [42] + [5] = [42 5]
+unknown: 42
+
+unknown: 42
+
+int: 47 + 5 = 52
+str: 425 + 5 = 4255
+[]real: [42 5] + [5] = [42 5 5]
+unknown: 42
+
+hi
+4000000
+
+
+>>> Redeclarations
+
+f(): 42 "OK!" true
+g(): 43 "FAIL!" false
+f(): 42 "OK!" true
+"Merry Christmas!" true [5 7] 0.333
+"Merry Christmas!" false [5 7] 144 "Hmmm"
+
+
+>>> Iteration by pointer
+
+0 2 4 6 8 10 12 14 16 18 
+0 6 12 18 24 30 36 42 48 54 
+1 7 13 19 25 31 37 43 49 55 
+[1 7 13 19 25 31 37 43 49 55]
+[1 7 13 19 25 31 37 43 49 55]
+[100 700 1300 1900 2500 3100 3700 4300 4900 5500]
+
+0 2 4 6 8 10 12 14 16 18 
+0 6 12 18 24 30 36 42 48 54 
+1 7 13 19 25 31 37 43 49 55 
+[1 7 13 19 25 31 37 43 49 55]
+[1 7 13 19 25 31 37 43 49 55]
+[100 700 1300 1900 2500 3100 3700 4300 4900 5500]
+
+{"English": {x: 0.3 y: 0.4} "French": {x: 0.5 y: 0.6} "Russian": {x: 0.1 y: 0.2}}
+{"English": {x: 0.3 y: 0.4} "French": {x: 0.5 y: 0.6} "Russian": {x: 0.1 y: 0.2}}
+{"English": {x: 0.3 y: 0.31} "French": {x: 0.5 y: 0.51} "Russian": {x: 0.1 y: 0.11}}
+
+
+>>> Enumerations
+
+74: Draw
+75: Select
+8: Remove
+9: Edit
+23: 
+
+74: Draw
+75: Select
+8: Remove
+9: Edit
+23: Code 23
+
+74: Draw
+75: Select
+8: Remove
+9: Edit
+
+74: Draw
+75: Select
+8: Remove
+9: Edit
+23: Code 23
+42: 
+
+false true true
+
+true true
+
+
+>>> Forward declarations
+
+{
+    name: "node1"
+    children: [
+        {
+            name: "node11"
+            children: [
+                
+            ]
+        }
+        {
+            name: "node12"
+            children: [
+                {
+                    name: "node121"
+                    children: [
+                        
+                    ]
+                }
+            ]
+        }
+    ]
+}
+
+{
+    name: "node1"
+    children: {
+        "child1": {
+            name: "node11"
+            children: {
+                
+            }
+        }
+        "child2": {
+            name: "node12"
+            children: {
+                "child21": {
+                    name: "node121"
+                    children: {
+                        
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+>>> Declaration order
+
+42 true 12.1416 7
+4 "40.00" "prototyped"
+
+
+>>> Sorting
+
+[15 7.6 2.3 0.4 -7.1 -11.8]
+
+[-11.8 -7.1 0.4 2.3 7.6 15]
+
+Sorting by name:
+[
+    {
+        "date": "1688"
+        "name": "Alexander"
+        "surname": "Pope"
+    }
+    {
+        "date": "1799"
+        "name": "Alexander"
+        "surname": "Pushkin"
+    }
+    {
+        "date": "1860"
+        "name": "Anton"
+        "surname": "Chekhov"
+    }
+    {
+        "date": "1828"
+        "name": "Leo"
+        "surname": "Tolstoy"
+    }
+]
+
+Sorting by surname:
+[
+    {
+        "date": "1860"
+        "name": "Anton"
+        "surname": "Chekhov"
+    }
+    {
+        "date": "1688"
+        "name": "Alexander"
+        "surname": "Pope"
+    }
+    {
+        "date": "1799"
+        "name": "Alexander"
+        "surname": "Pushkin"
+    }
+    {
+        "date": "1828"
+        "name": "Leo"
+        "surname": "Tolstoy"
+    }
+]
+
+Sorting by date:
+[
+    {
+        "date": "1688"
+        "name": "Alexander"
+        "surname": "Pope"
+    }
+    {
+        "date": "1799"
+        "name": "Alexander"
+        "surname": "Pushkin"
+    }
+    {
+        "date": "1828"
+        "name": "Leo"
+        "surname": "Tolstoy"
+    }
+    {
+        "date": "1860"
+        "name": "Anton"
+        "surname": "Chekhov"
+    }
+]
+
+[15 7.6 2.3 0.4 -7.1 -11.8]
+
+[-11.8 -7.1 0.4 2.3 7.6 15]
+
+["yellow" "white" "red" "magenta" "green" "gray" "cyan" "brown" "blue" "black"]
+
+["black" "blue" "brown" "cyan" "gray" "green" "magenta" "red" "white" "yellow"]
+
+["hi" "bye" "" "" "" "" "" "" "" ""]
+
+[2 1 0 2 1 0 2 1 0 2]
+[3 2 1 3 2 1 3 2 1 3]
+[4 3 2 4 3 2 4 3 2 4]
+[5 4 3 5 4 3 5 4 3 5]
+[6 5 4 6 5 4 6 5 4 6]
+[7 6 5 7 6 5 7 6 5 7]
+[8 7 6 8 7 6 8 7 6 8]
+[2 1 0 2 1 0 2 1 0 2]
+[3 2 1 3 2 1 3 2 1 3]
+[4 3 2 4 3 2 4 3 2 4]
+
+[0 0 0 1 1 1 2 2 2 2]
+[0 0 0 1 1 1 2 2 2 2]
+[1 1 1 2 2 2 3 3 3 3]
+[1 1 1 2 2 2 3 3 3 3]
+[2 2 2 3 3 3 4 4 4 4]
+[2 2 2 3 3 3 4 4 4 4]
+[3 3 3 4 4 4 5 5 5 5]
+[4 4 4 5 5 5 6 6 6 6]
+[5 5 5 6 6 6 7 7 7 7]
+[6 6 6 7 7 7 8 8 8 8]
+
+
+>>> Peephole optimizations
+
+true
+1
+
+
+>>> External libraries
+
+8.000000 true Hello
+[]
+[0]
+[0 1]
+[0 1 4]
+[0 1 4 9]
+[0 1 4 9 16]
+[0 1 4 9 16 25]
+[0 1 4 9 16 25 36]
+[0 1 4 9 16 25 36 49]
+[0 1 4 9 16 25 36 49 64]
+[0 1 4 9 16 25 36 49 64 81]
+[0 1 4 9 16 25 36 49 64 81 100]
+{[] false}
+{[0] true}
+{[0 1] true}
+{[0 1 4] true}
+{[0 1 4 9] true}
+{[0 1 4 9 16] true}
+{[0 1 4 9 16 25] true}
+{[0 1 4 9 16 25 36] true}
+{[0 1 4 9 16 25 36 49] true}
+{[0 1 4 9 16 25 36 49 64] true}
+{[0 1 4 9 16 25 36 49 64 81] true}
+{[0 1 4 9 16 25 36 49 64 81 100] true}
+
+
+>>> Fuzz
+
+116 sections passed
+
+
+>>> Standard library
+
+12 12 ['W' 'o' 'r' 'l' 'd'] 11 'e' false true
+Written to stdout
+42 -17 0 0
+3.25 -1000 0
+42 -1.5 2 0
+0 0 0 0
+-12345 0.6667 -2.72
+[788777573 1468134577 1794505496 1759631086 1176399555]
+1970-01-01 00:00:00 5 1
+2023-11-14 22:13:20 3 318
+
+
+>>> Vectors and matrices
+
+[5 -3 9] [-3 7 -3] [2 4 6] [0.5 1 1.5]
+12 [27 6 -13] [4 -10 18] 3.741657
+[[1 0 4] [2 1 0] [0 3 1]] [5 11 7]
+[[0 -2 0] [0 0 -3] [-4 0 0]] [[0.5 2 3] [6 0.5 3] [4 4 0.5]]
+[[0 -2 -1] [2 0 -0.5] [1 0.5 0]]
+0.785398

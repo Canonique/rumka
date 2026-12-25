@@ -1,0 +1,35 @@
+fn foo(cnt: ^int) {   
+    f := make(fiber, |cnt| {
+        for true {
+            cnt^++
+            resume()
+        }
+    })    
+    for i := 0; i < 42; i++ {
+        resume(f)    
+    }
+}
+
+fn unreferenced() {
+    // The running fiber is not referenced from anywhere, but must not be collected
+    resume(make(fiber, fn() {
+        gc()
+        for i := 0; i < 10000; i++ {
+            p := new([16]int)
+            p[0] = i
+        }
+        printf("Unreferenced fiber is alive\n")
+    }))
+}
+
+fn test*() {
+    cnt := new(int)
+    foo(cnt)
+    gc()
+    printf("%v\n", cnt^)
+    unreferenced()
+}
+
+fn main() {
+    test()
+}

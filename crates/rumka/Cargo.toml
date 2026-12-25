@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 Canonique <contact@canonique.co>
+# SPDX-License-Identifier: BSD-3-Clause OR CC0-1.0
+
+[package]
+name = "rumka"
+description = "Embed Umka, the statically typed scripting language, in Rust"
+version = "0.1.0"
+license = "BSD-3-Clause OR CC0-1.0"
+readme = "../../README.md"
+keywords = ["umka", "scripting", "embedding", "interpreter", "language"]
+categories = ["api-bindings", "development-tools::ffi"]
+include = [
+    "/Cargo.toml",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/PATENTS.md",
+    "/THIRD-PARTY-NOTICES.md",
+    "/LICENSE.txt",
+    "/LICENSES/*.txt",
+    "/src/**/*.rs",
+]
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+rumka-sys.workspace = true
+
+[lints]
+workspace = true
