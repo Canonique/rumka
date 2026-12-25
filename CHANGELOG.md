@@ -7,7 +7,7 @@ The two crates have their own versions; each entry names the crate it is about. 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 2026-12-25
 
 ### Added
 
