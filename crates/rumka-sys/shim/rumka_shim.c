@@ -84,11 +84,24 @@ typedef struct
 
 // Lifecycle
 
+// The path without the current folder in front. On Windows the folder is as the
+// system spells it, with backslashes, and Umka writes the path with slashes.
+static const char *rumkaWithoutFolder(const char *path, const char *folder)
+{
+    const char *rest = path;
+    for (; *folder; folder++, rest++)
+    {
+        const bool separators = (*rest == '/' || *rest == '\\') && (*folder == '/' || *folder == '\\');
+        if (*rest != *folder && !separators)
+            return path;
+    }
+    return rest;
+}
+
+
 static const char *rumkaNoFiles(Umka *umka, const char *fileName)
 {
-    const size_t folder = strlen(umka->modules.curFolder);
-    if (strncmp(fileName, umka->modules.curFolder, folder) == 0)
-        fileName += folder;
+    fileName = rumkaWithoutFolder(fileName, umka->modules.curFolder);
 
     // Only C frames are below, up to the setjmp() of umkaCompile()
     umka->error.handler(umka->error.context, "Cannot import %s: file system access is off", fileName);
