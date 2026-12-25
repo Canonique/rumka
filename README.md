@@ -123,6 +123,9 @@ it.** To bound the time or memory of any program, run it in a process that you c
 - A fiber cannot be converted, and host functions called on a fiber other than the main one cannot call back.
 - Only a `bool`, a character, a number or a string can be written from Rust into an `any`.
 - The path of the current folder and of each module must fit in 254 bytes.
+- An infinity can be passed to a program and returned by it. A program that stores one in a variable, or gets one as a
+  `real32` from a host function, ends with "Overflow of real" or "Overflow of real32": Umka takes it for a number out of
+  range. NaN is not affected.
 - What a program prints goes to the C standard output, which is flushed after each call.
 
 ## Building
