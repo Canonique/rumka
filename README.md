@@ -54,6 +54,20 @@ fn main() -> rumka::Result<()> {
 }
 ```
 
+## Using it
+
+The crates are in Canonique's registry, which `.cargo/config.toml` names:
+
+```toml
+[registries.canonique]
+index = "sparse+https://rustregistry.canonique.co/index/"
+```
+
+```toml
+[dependencies]
+rumka = { version = "0.1", registry = "canonique" }
+```
+
 ## What it does
 
 - Compiles a program from a string, with further modules from strings, and runs `main` or any exported function.
@@ -122,8 +136,6 @@ no libclang: the bindings are committed, and CI checks that they fit the headers
 
 Tested on Linux x86-64 (glibc). CI is set up to build and test Linux arm64, Windows (MSVC) and, in nightly and manual
 runs, macOS. Linux with musl and FreeBSD are not covered.
-
-The crates are meant for the registry of Canonique, `rustregistry.canonique.co`.
 
 ## License
 
