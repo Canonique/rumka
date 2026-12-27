@@ -134,6 +134,9 @@ structures of Umka, and the safe library relies on the behaviour its comments na
 `rumka` and everything else is `BSD-3-Clause OR CC0-1.0`; `rumka-sys` is `BSD-2-Clause`. Each file says which. The
 license files of a published crate are copies of those in `LICENSES/`; CI compares them.
 
+By contributing, you confirm that you have the right to submit your contribution, and you agree that it is licensed under
+the license of the part it belongs to.
+
 ## Writing
 
 Comments and documentation are in plain, precise English (en-US). Every `unsafe` block has a `// SAFETY:` comment that
